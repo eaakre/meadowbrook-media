@@ -1,0 +1,48 @@
+{
+  "name": "@meadowbrook/site-core",
+  "version": "0.1.0",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./routes": "./src/routes/index.ts",
+    "./studio": "./src/studio/createStudioConfig.ts",
+    "./tailwind-preset": "./src/tailwind-preset.ts",
+    "./themes": "./src/themes/themes.mjs",
+    "./preview": "./src/preview/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@meadowbrook/sanity-schemas": "*",
+    "@meadowbrook/ui-core": "*"
+  },
+  "peerDependencies": {
+    "@portabletext/react": "^3",
+    "@sanity/image-url": "^1",
+    "@sanity/vision": "^3",
+    "next": "^14",
+    "next-sanity": "^9",
+    "react": "^18",
+    "react-dom": "^18",
+    "resend": "^4",
+    "sanity": "^3",
+    "tailwindcss": "^3"
+  },
+  "devDependencies": {
+    "@portabletext/react": "^3.1.0",
+    "@sanity/image-url": "^1.1.0",
+    "@sanity/vision": "^3.62.0",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "next": "^14.2.0",
+    "next-sanity": "^9.8.0",
+    "resend": "^4.0.0",
+    "sanity": "^3.62.0",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5",
+    "@meadowbrook/test-utils": "*"
+  }
+}

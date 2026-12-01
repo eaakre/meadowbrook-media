@@ -1,0 +1,21 @@
+{
+  "name": "@meadowbrook/sanity-schemas",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "sanity": "^3"
+  },
+  "devDependencies": {
+    "@sanity/schema": "^3.62.0",
+    "sanity": "^3.62.0",
+    "typescript": "^5",
+    "@meadowbrook/test-utils": "*"
+  }
+}

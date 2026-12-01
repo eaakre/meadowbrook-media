@@ -1,0 +1,37 @@
+{
+  "name": "@meadowbrook/test-utils",
+  "version": "0.1.0",
+  "private": true,
+  "sideEffects": [
+    "./src/setup.ts"
+  ],
+  "exports": {
+    "./config": "./src/config.ts",
+    "./setup": "./src/setup.ts",
+    "./fixtures": "./src/fixtures.ts",
+    "./contract": "./src/contract.tsx",
+    "./schema-validation": "./src/schemaValidation.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@meadowbrook/sanity-schemas": "*",
+    "@meadowbrook/site-core": "*"
+  },
+  "peerDependencies": {
+    "@sanity/schema": "^3",
+    "@testing-library/react": ">=14",
+    "@vitejs/plugin-react": ">=4",
+    "react": "^18",
+    "react-dom": "^18",
+    "sanity": "^3",
+    "vitest": ">=2",
+    "vite-tsconfig-paths": ">=4"
+  },
+  "devDependencies": {
+    "@types/react": "^18",
+    "typescript": "^5"
+  }
+}

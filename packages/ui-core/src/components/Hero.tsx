@@ -26,7 +26,7 @@ function Eyebrow({ inverted, children }: { inverted?: boolean; children: ReactNo
     <span
       className={cn(
         "inline-block rounded-full px-3 py-1 text-xs font-medium",
-        inverted ? "bg-background/10 text-background" : "bg-primary/10 text-primary"
+        inverted ? "bg-background/10 text-background" : "bg-accent/10 text-accent"
       )}
     >
       {children}
@@ -112,7 +112,7 @@ export function Hero({
       {media ? (
         <>
           <div className="absolute inset-0">{media}</div>
-          <div className="absolute inset-0 bg-black/50" />
+          <div className="absolute inset-0 bg-foreground/60" />
         </>
       ) : null}
       <Container className="relative z-10">

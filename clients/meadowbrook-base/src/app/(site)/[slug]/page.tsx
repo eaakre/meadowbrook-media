@@ -1,34 +1,17 @@
-import { notFound } from "next/navigation";
-import type { Metadata } from "next";
+// Catch-all CMS page — implementation lives in @meadowbrook/site-core;
+// shared modules come from @meadowbrook/modules, client-specific ones (and
+// overrides of shared ones) from src/modules/renderers.tsx.
+import { sharedModuleRenderers } from "@meadowbrook/modules/renderers";
+import { createPageRoutes } from "@meadowbrook/site-core/routes";
 
-import { PageBuilder } from "@/components/PageBuilder";
-import { client } from "@/sanity/client";
-import { getPageBySlug, metadataForPage } from "@/sanity/getPage";
-import { pageSlugsQuery } from "@/sanity/queries";
+import { customRenderers } from "@/modules/renderers";
 
 export const revalidate = 60;
 
-export async function generateStaticParams() {
-  try {
-    const slugs = await client.fetch<string[]>(pageSlugsQuery);
-    return slugs.filter((slug) => slug !== "index").map((slug) => ({ slug }));
-  } catch (error) {
-    console.error("[sanity] Failed to fetch page slugs:", error);
-    return [];
-  }
-}
+const { SlugPage, generateSlugMetadata, generateStaticParams } = createPageRoutes({
+  renderers: { ...sharedModuleRenderers, ...customRenderers },
+});
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
-  return metadataForPage(await getPageBySlug(params.slug));
-}
-
-export default async function Page({ params }: { params: { slug: string } }) {
-  const page = await getPageBySlug(params.slug);
-  if (!page) notFound();
-
-  return <PageBuilder modules={page.pageBuilder} />;
-}
+export default SlugPage;
+export const generateMetadata = generateSlugMetadata;
+export { generateStaticParams };

@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  transpilePackages: ["@meadowbrook/ui-core"],
+  transpilePackages: [
+    "@meadowbrook/ui-core",
+    "@meadowbrook/site-core",
+    "@meadowbrook/sanity-schemas",
+    "@meadowbrook/modules",
+  ],
   images: {
     remotePatterns: [
       {

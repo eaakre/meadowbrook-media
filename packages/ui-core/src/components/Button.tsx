@@ -5,11 +5,12 @@ import type {
 } from "react";
 import { cn } from "../lib/cn";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "accent" | "ghost";
 
 export const buttonVariantClasses: Record<ButtonVariant, string> = {
   primary: "bg-primary text-primary-foreground hover:bg-primary/90",
   secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+  accent: "bg-accent text-accent-foreground hover:bg-accent/90",
   ghost: "bg-transparent text-foreground hover:bg-muted",
 };
 
