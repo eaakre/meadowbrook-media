@@ -27,7 +27,8 @@ const librarySnapshot = new Map(
 
 const run = (cmd, args, cwd = rootDir) => {
   console.log(`\n$ ${cmd} ${args.join(" ")}`);
-  execFileSync(cmd, args, { cwd, stdio: "inherit" });
+  // npx is a .cmd shim on Windows, which can only be spawned through a shell.
+  execFileSync(cmd, args, { cwd, stdio: "inherit", shell: process.platform === "win32" });
 };
 
 if (existsSync(clientDir)) rmSync(clientDir, { recursive: true, force: true });
@@ -57,17 +58,18 @@ try {
   run("node", ["scripts/check-template-sync.mjs"]);
   run("node", ["scripts/check-modules.mjs", name]);
   run("npx", ["tsc", "--noEmit"], clientDir);
-  run("npx", ["vitest", "run", "--project", name]);
+  run("npx", ["vitest", "run", "--configLoader", "runner", "--project", name]);
 
   // Promote a freshly generated module to the shared library, then make sure
   // the library, the module's own tests, and the client all still pass.
   run("node", ["scripts/promote-module.mjs", name, promoted]);
   run("npx", ["tsc", "--noEmit"], libraryDir);
   run("npx", ["tsc", "--noEmit"], clientDir);
-  run("npx", ["vitest", "run", "--project", "modules", "--project", name]);
+  run("npx", ["vitest", "run", "--configLoader", "runner", "--project", "modules", "--project", name]);
   console.log("\nScaffold smoke test passed.");
-} catch {
+} catch (error) {
   failed = true;
+  console.error(error instanceof Error ? error.message : error);
   console.error("\nScaffold smoke test FAILED (see output above).");
 } finally {
   rmSync(clientDir, { recursive: true, force: true });

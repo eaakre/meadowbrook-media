@@ -60,7 +60,7 @@ try {
   } else {
     console.log(`  - Build out src/components/${tokens.Pascal}.tsx and extend its test.`);
   }
-  if (kind !== "preview-page") console.log(`  - Run its tests: npx vitest --project ${client}`);
+  if (kind !== "preview-page") console.log(`  - Run its tests: npx vitest --configLoader runner --project ${client}`);
 } catch (error) {
   console.error(`Error: ${error.message}`);
   process.exit(1);

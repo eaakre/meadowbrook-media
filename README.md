@@ -92,7 +92,7 @@ A typical loop when changing a shared module:
 
 ```
 npm run dev --workspace=<client>        # open /module-preview?module=<type>, edit, watch it update
-npx vitest --project modules            # the module's own tests, in watch mode
+npx vitest --configLoader runner --project modules            # the module's own tests, in watch mode
 npm test                                # every client's contract against the change
 ```
 
@@ -132,7 +132,7 @@ The design rules behind those checks are in the template README under "Designing
 
 ```
 npm test                       # everything: packages, scripts, template, every client
-npx vitest --project <name>    # one project in watch mode (e.g. a client name, site-core)
+npx vitest --configLoader runner --project <name>    # one project in watch mode (e.g. a client name, site-core)
 npm run test:scaffold          # new client + every generator + a promotion -> typecheck + test -> clean up
 ```
 

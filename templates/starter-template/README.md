@@ -101,7 +101,7 @@ These pages are always on in `next dev` and return 404 in production unless `ENA
 
 ## Testing
 
-Run `npm test` at the repo root, or `npx vitest --project <client-name>` for a single client (watch mode).
+Run `npm test` at the repo root, or `npx vitest --configLoader runner --project <client-name>` for a single client (watch mode).
 
 - **`test/contract.test.tsx`** (synced) runs the shared client contract against this client's real `sanity.config.ts`:
   - the schema compiles and type names are unique
