@@ -85,8 +85,8 @@ const { ModuleGalleryPage, PreviewSamplePage } = createModulePreviewRoutes({
 });
 
 describe("module gallery", () => {
-  it("renders every built-in, shared and client module with a source label", () => {
-    render(<ModuleGalleryPage />);
+  it("renders every built-in, shared and client module with a source label", async () => {
+    render(await ModuleGalleryPage({}));
     for (const type of Object.keys(pageModuleFixtures)) {
       expect(screen.getByRole("region", { name: `${type} (built-in)` })).toBeInTheDocument();
     }
@@ -94,32 +94,32 @@ describe("module gallery", () => {
     expect(within(menu).getByText("Menu: Dinner menu")).toBeInTheDocument();
   });
 
-  it("uses the client's renderers, and flags overrides", () => {
-    render(<ModuleGalleryPage />);
+  it("uses the client's renderers, and flags overrides", async () => {
+    render(await ModuleGalleryPage({}));
     const cta = screen.getByRole("region", { name: "ctaModule (built-in)" });
     expect(within(cta).getByText("Client CTA override")).toBeInTheDocument();
     expect(within(cta).getByText("overridden by this client")).toBeInTheDocument();
   });
 
-  it("can isolate one module", () => {
-    render(<ModuleGalleryPage searchParams={{ module: "menuModule" }} />);
+  it("can isolate one module", async () => {
+    render(await ModuleGalleryPage({ searchParams: Promise.resolve({ module: "menuModule" }) }));
     expect(screen.getAllByRole("region")).toHaveLength(1);
   });
 
-  it("re-themes the whole page with ?theme=", () => {
-    const { container } = render(<ModuleGalleryPage searchParams={{ theme: "black" }} />);
+  it("re-themes the whole page with ?theme=", async () => {
+    const { container } = render(await ModuleGalleryPage({ searchParams: Promise.resolve({ theme: "black" }) }));
     expect(container.querySelector("style")?.textContent).toContain(
       `--background: ${getTheme("black")!.tokens.background};`
     );
   });
 
-  it("ignores unknown themes", () => {
-    const { container } = render(<ModuleGalleryPage searchParams={{ theme: "nope" }} />);
+  it("ignores unknown themes", async () => {
+    const { container } = render(await ModuleGalleryPage({ searchParams: Promise.resolve({ theme: "nope" }) }));
     expect(container.querySelector("style")).toBeNull();
   });
 
-  it("links to each sample page, keeping the theme", () => {
-    render(<ModuleGalleryPage searchParams={{ theme: "red" }} />);
+  it("links to each sample page, keeping the theme", async () => {
+    render(await ModuleGalleryPage({ searchParams: Promise.resolve({ theme: "red" }) }));
     expect(screen.getByRole("link", { name: "Long copy" })).toHaveAttribute(
       "href",
       "/module-preview/long-copy?theme=red"
@@ -128,23 +128,27 @@ describe("module gallery", () => {
 });
 
 describe("sample pages", () => {
-  it("renders the page's content like a real page", () => {
-    render(<PreviewSamplePage params={{ page: "long-copy" }} />);
+  it("renders the page's content like a real page", async () => {
+    render(await PreviewSamplePage({ params: Promise.resolve({ page: "long-copy" }) }));
     expect(screen.getByRole("heading", { name: "A very long headline" })).toBeInTheDocument();
     expect(screen.getByText("Menu: Dinner menu")).toBeInTheDocument();
     expect(screen.getByText("Stress test")).toBeInTheDocument();
   });
 
-  it("404s for unknown pages", () => {
-    expect(() => PreviewSamplePage({ params: { page: "missing" } })).toThrow(/NEXT_NOT_FOUND|NEXT_HTTP_ERROR/);
+  it("404s for unknown pages", async () => {
+    await expect(PreviewSamplePage({ params: Promise.resolve({ page: "missing" }) })).rejects.toThrow(
+      /NEXT_NOT_FOUND|NEXT_HTTP_ERROR/
+    );
   });
 });
 
-it("preview pages 404 in production unless ENABLE_PREVIEW_PAGES=true", () => {
+it("preview pages 404 in production unless ENABLE_PREVIEW_PAGES=true", async () => {
   vi.stubEnv("NODE_ENV", "production");
-  expect(() => ModuleGalleryPage({})).toThrow(/NEXT_NOT_FOUND|NEXT_HTTP_ERROR/);
-  expect(() => PreviewSamplePage({ params: { page: "long-copy" } })).toThrow(/NEXT_NOT_FOUND|NEXT_HTTP_ERROR/);
+  await expect(ModuleGalleryPage({})).rejects.toThrow(/NEXT_NOT_FOUND|NEXT_HTTP_ERROR/);
+  await expect(PreviewSamplePage({ params: Promise.resolve({ page: "long-copy" }) })).rejects.toThrow(
+    /NEXT_NOT_FOUND|NEXT_HTTP_ERROR/
+  );
 
   vi.stubEnv("ENABLE_PREVIEW_PAGES", "true");
-  expect(() => ModuleGalleryPage({})).not.toThrow();
+  await expect(ModuleGalleryPage({})).resolves.toBeDefined();
 });

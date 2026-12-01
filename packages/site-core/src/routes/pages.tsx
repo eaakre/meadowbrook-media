@@ -58,16 +58,19 @@ export function createPageRoutes({ renderers }: CreatePageRoutesOptions = {}) {
     }
   }
 
+  // Next 15+: route params are a Promise.
   async function generateSlugMetadata({
     params,
   }: {
-    params: { slug: string };
+    params: Promise<{ slug: string }>;
   }): Promise<Metadata> {
-    return metadataForPage(await getPageBySlug(params.slug));
+    const { slug } = await params;
+    return metadataForPage(await getPageBySlug(slug));
   }
 
-  async function SlugPage({ params }: { params: { slug: string } }) {
-    const page = await getPageBySlug(params.slug);
+  async function SlugPage({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params;
+    const page = await getPageBySlug(slug);
     if (!page) notFound();
 
     return <PageBuilder modules={page.pageBuilder} renderers={renderers} />;

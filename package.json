@@ -31,5 +31,9 @@
     "jsdom": "^25.0.1",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.2.7"
+  },
+  "overrides": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
   }
 }

@@ -130,9 +130,15 @@ export function createModulePreviewRoutes({
   ];
 
   /** /module-preview — every module, rendered with its fixture. */
-  function ModuleGalleryPage({ searchParams = {} }: { searchParams?: SearchParams }) {
+  async function ModuleGalleryPage({
+    searchParams: searchParamsPromise,
+  }: {
+    searchParams?: Promise<SearchParams>;
+  }) {
     if (!isPreviewEnabled()) notFound();
 
+    // Next 15+: searchParams is a Promise.
+    const searchParams = (await searchParamsPromise) ?? {};
     const visible = searchParams.module
       ? entries.filter((entry) => entry.module._type === searchParams.module)
       : entries;
@@ -202,16 +208,18 @@ export function createModulePreviewRoutes({
   }
 
   /** /module-preview/<slug> — a hand-written sample page, rendered like a real page. */
-  function PreviewSamplePage({
+  async function PreviewSamplePage({
     params,
-    searchParams = {},
+    searchParams: searchParamsPromise,
   }: {
-    params: { page: string };
-    searchParams?: SearchParams;
+    params: Promise<{ page: string }>;
+    searchParams?: Promise<SearchParams>;
   }) {
     if (!isPreviewEnabled()) notFound();
 
-    const page = previewPages.find((p) => p.slug === params.page);
+    const { page: pageSlug } = await params;
+    const searchParams = (await searchParamsPromise) ?? {};
+    const page = previewPages.find((p) => p.slug === pageSlug);
     if (!page) notFound();
 
     return (
