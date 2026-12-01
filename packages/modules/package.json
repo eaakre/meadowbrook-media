@@ -17,15 +17,15 @@
     "@meadowbrook/ui-core": "*"
   },
   "peerDependencies": {
-    "next": "^14",
-    "react": "^18",
-    "react-dom": "^18",
+    "next": "^15.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "sanity": "^3"
   },
   "devDependencies": {
     "@meadowbrook/sanity-schemas": "*",
     "@meadowbrook/test-utils": "*",
-    "@types/react": "^18",
+    "@types/react": "^19",
     "typescript": "^5"
   }
 }
