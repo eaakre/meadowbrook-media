@@ -18,7 +18,21 @@ jobs:
 
       - run: npm ci
 
+      # Per-client shell files must match the template (or be explicitly ignored)
+      - run: npm run check-template-sync
+
+      # Client modules must stay movable to the shared library (errors fail;
+      # genericness warnings are reported only)
+      - run: npm run check-modules
+
       - run: npm run typecheck --workspaces --if-present
+
+      # Unit + contract tests for shared packages, scripts, the template, and every client
+      - run: npm test
+
+      # Scaffold a throwaway client with every generator, promote a module to
+      # the shared library, and make sure everything still passes
+      - run: npm run test:scaffold
 
       - run: npm run build --workspaces --if-present
         env:

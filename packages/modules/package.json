@@ -1,0 +1,31 @@
+{
+  "name": "@meadowbrook/modules",
+  "version": "0.1.0",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    "./schemas": "./src/schemas.ts",
+    "./renderers": "./src/renderers.tsx",
+    "./fixtures": "./src/fixtures.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@meadowbrook/site-core": "*",
+    "@meadowbrook/ui-core": "*"
+  },
+  "peerDependencies": {
+    "next": "^14",
+    "react": "^18",
+    "react-dom": "^18",
+    "sanity": "^3"
+  },
+  "devDependencies": {
+    "@meadowbrook/sanity-schemas": "*",
+    "@meadowbrook/test-utils": "*",
+    "@types/react": "^18",
+    "typescript": "^5"
+  }
+}

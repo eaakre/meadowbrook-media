@@ -1,16 +1,17 @@
 "use client";
 
-import { visionTool } from "@sanity/vision";
-import { defineConfig } from "sanity";
-import { structureTool } from "sanity/structure";
+import { sharedModuleSchemas } from "@meadowbrook/modules/schemas";
+import { createStudioConfig } from "@meadowbrook/site-core/studio";
 
-import { apiVersion, dataset, projectId } from "./src/sanity/env";
-import { schema } from "./src/sanity/schemaTypes";
+import { customModuleSchemas, customSchemaTypes } from "./src/sanity/schemas";
+import { siteConfig } from "./src/site.config";
 
-export default defineConfig({
-  basePath: "/studio",
-  projectId,
-  dataset,
-  schema,
-  plugins: [structureTool(), visionTool({ defaultApiVersion: apiVersion })],
+// Synced from the template — customize via src/sanity/schemas.ts and
+// src/site.config.ts, not here.
+const pageBuilderModules = [...sharedModuleSchemas, ...customModuleSchemas];
+
+export default createStudioConfig({
+  title: siteConfig.name,
+  extraTypes: [...customSchemaTypes, ...pageBuilderModules],
+  extraModuleTypeNames: pageBuilderModules.map((type) => type.name),
 });

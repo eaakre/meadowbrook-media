@@ -11,6 +11,25 @@
     "clients/*"
   ],
   "scripts": {
-    "new-client": "node scripts/new-client.mjs"
+    "new-client": "node scripts/new-client.mjs",
+    "test": "vitest run --configLoader runner",
+    "test:watch": "vitest --configLoader runner",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "check-template-sync": "node scripts/check-template-sync.mjs",
+    "sync-clients": "node scripts/check-template-sync.mjs --write",
+    "generate": "node scripts/generate.mjs",
+    "test:scaffold": "node scripts/smoke-scaffold.mjs",
+    "set-theme": "node scripts/set-theme.mjs",
+    "check-modules": "node scripts/check-modules.mjs",
+    "promote-module": "node scripts/promote-module.mjs"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.10.0",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^4.7.0",
+    "jsdom": "^25.0.1",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.7"
   }
 }

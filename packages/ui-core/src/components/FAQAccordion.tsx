@@ -38,7 +38,7 @@ export function FAQAccordion({ heading, items }: FAQAccordionProps) {
                 {item.question}
                 <span
                   className={cn(
-                    "ml-4 shrink-0 transition-transform",
+                    "ml-4 shrink-0 text-accent transition-transform",
                     isOpen && "rotate-45"
                   )}
                   aria-hidden

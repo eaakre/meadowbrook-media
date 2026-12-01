@@ -7,9 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
+    "@meadowbrook/modules": "*",
+    "@meadowbrook/site-core": "*",
     "@meadowbrook/ui-core": "*",
     "@portabletext/react": "^3.1.0",
     "@sanity/image-url": "^1.1.0",
@@ -22,6 +25,7 @@
     "sanity": "^3.62.0"
   },
   "devDependencies": {
+    "@meadowbrook/test-utils": "*",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
